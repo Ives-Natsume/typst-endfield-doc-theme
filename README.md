@@ -53,6 +53,8 @@ Math equations work out of the box:
 $ E = m c^2 $
 ```
 
+For printing, add `background: false` to `endfield-doc.with(...)` to remove the page gradient and contour map from the cover and all other pages.
+
 ## Parameters
 
 All parameters of `endfield-doc` are optional and have sensible defaults.
@@ -74,6 +76,7 @@ All parameters of `endfield-doc` are optional and have sensible defaults.
 | `font-emoji` | array | `("Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Noto Emoji")` | Emoji font fallback list. Covers macOS / Windows / Linux; families that are not installed are skipped (Typst emits a harmless warning). |
 | `font-size` | length | `11pt` | Base body font size. |
 | `cover` | bool | `true` | Whether to render the cover page. |
+| `background` | bool | `true` | Whether to render the page gradient and contour map. |
 | `outline` | bool | `true` | Whether to render the table of contents. |
 | `outline-title` | content / `auto` | `auto` | Table-of-contents heading. `auto` picks a title based on `lang`. |
 | `heading-pagebreak` | bool | `true` | Whether each level-1 heading starts a new page.<br>**Note: Setting to false is not recommended and may cause mismatch between actual content and header bars.**|

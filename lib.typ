@@ -80,8 +80,17 @@
   if pattern != none { counter(page).display(pattern) }
 }
 
-// Shared decorative background, used by both the cover and the body pages.
-#let _page-bg = place(bottom, image("contour_map.svg", width: 100%))
+// Page fill and contour map are toggled together on the cover and body pages.
+#let _page-background(enabled, angle) = {
+  if enabled {
+    (
+      fill: gradient.linear(angle: angle, clr-bg-light, clr-bg-dark),
+      background: place(bottom, image("contour_map.svg", width: 100%)),
+    )
+  } else {
+    (fill: none, background: none)
+  }
+}
 
 // ── UI Components ────────────────────────────────────────────────────────────
 
@@ -205,18 +214,14 @@
   date: none,
   institution: none,
   paper: "a4",
+  background: true,
 ) = {
   page(
     paper: paper,
     margin: (x: 4em, top: 4em, bottom: 4em),
     header: none,
     footer: none,
-    fill: gradient.linear(
-      angle: 135deg,
-      clr-bg-light,
-      clr-bg-dark,
-    ),
-    background: _page-bg,
+    .._page-background(background, 135deg),
   )[
     #set footnote.entry(
       separator: line(length: 30%, stroke: .5pt + clr-dark),
@@ -291,6 +296,7 @@
 //     font-latin:  ("HarmonyOS Sans",),
 //     font-code:   ("JetBrains Mono",),
 //     cover:       true,           // render the cover page
+//     background:  true,           // set to false for printing
 //     outline:     true,           // render the table of contents
 //   )
 #let endfield-doc(
@@ -309,6 +315,7 @@
   font-size: 11pt,
   doc-footer: text("ENDFIELD", weight: "bold") + text(" INDUSTRIES", size: 0.8em),
   cover: true,
+  background: true,
   outline: true,
   outline-title: auto,
   heading-pagebreak: true,
@@ -368,6 +375,7 @@
       date: date,
       institution: institution,
       paper: paper,
+      background: background,
     )
   }
 
@@ -380,12 +388,7 @@
     margin: (top: _page-margin-top, bottom: 6em, x: 3em),
     header: _doc-header(title),
     footer: _doc-footer(doc-footer),
-    fill: gradient.linear(
-      angle: 90deg,
-      clr-bg-light,
-      clr-bg-dark,
-    ),
-    background: _page-bg,
+    .._page-background(background, 90deg),
     // Drives the footer page label; restarts numbering after the cover.
     numbering: page-numbering,
   )

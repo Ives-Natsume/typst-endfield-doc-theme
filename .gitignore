@@ -3,3 +3,6 @@
 
 # Typst compilation artifacts
 *.pdf
+
+# macOS metadata
+.DS_Store
